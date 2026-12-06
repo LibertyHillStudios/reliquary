@@ -9,7 +9,7 @@ same fifteen, with the same listings (checked 2026-11-09), so any ruleset reache
 prices with a scan Reliquary made in the game: the house whose cheapest prices match yours is
 yours. Until then nothing from the API is shown.
 
-    blizzard_prices.py test    reads "CLIENT_ID CLIENT_SECRET" on stdin (secret-drop pipes it):
+    blizzard_prices.py test    reads "CLIENT_ID CLIENT_SECRET" on stdin:
                                signs in, lists the rulesets and houses, reads one neutral house
                                to prove the listings answer, and prints one line, pass or fail
     blizzard_prices.py fetch   the hourly run: lists the houses again, reads only yours, those
@@ -18,8 +18,8 @@ yours. Until then nothing from the API is shown.
                                yours), matches them to your scans, and keeps nothing of any other
                                house
 
-The key file (~/.config/agent-secrets/blizzard-api-client, written by secret-drop) holds the
-client ID and secret. What this writes (~/.local/state/reliquary/blizzard.json) holds prices
+The key file (~/.config/reliquary/blizzard-api-client, or the file RELIQUARY_BLIZZARD_KEY names)
+holds the client ID and secret. What this writes (~/.local/state/reliquary/blizzard.json) holds prices
 only: Blizzard's data names no sellers.
 
 The game gets Blizzard's newest prices for your houses too: ReliquaryBlizzard.lua beside each
@@ -47,7 +47,7 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "server"))
 
-KEY = os.path.expanduser("~/.config/agent-secrets/blizzard-api-client")
+KEY = os.path.expanduser(os.environ.get("RELIQUARY_BLIZZARD_KEY") or "~/.config/reliquary/blizzard-api-client")
 STATE = os.path.join(os.environ.get("XDG_STATE_HOME", os.path.expanduser("~/.local/state")), "reliquary", "blizzard.json")
 WTF = os.path.join(os.environ.get("WOW_FOREVER", "/mnt/games/wow-forever"), "_forever_", "WTF", "Account")
 REGION = "us"

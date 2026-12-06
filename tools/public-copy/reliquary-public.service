@@ -1,4 +1,4 @@
-# The public copy of Reliquary: https://reliquary.libertyhillstudio.com/ (lhs-host route to 127.0.0.1:27635).
+# The public copy of Reliquary: https://reliquary.libertyhillstudio.com/ (a reverse proxy in front of 127.0.0.1:27635).
 # A user unit on the machine that serves it, installed by tools/publish.py --install from the PC that
 # plays, which also keeps ~/hosting/reliquary/{app,data} up to date (reliquary-publish.service there).
 [Unit]
